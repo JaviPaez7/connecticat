@@ -11,6 +11,8 @@ AGENTS.md
 CLAUDE.md
 uploads
 public/uploads
-src
-tsconfig.json
-astro.config.mjs
+# OJO: src/, tsconfig.json y astro.config.mjs NO se pueden excluir aqui.
+# La etapa builder los necesita para compilar. Estaban excluidos porque la
+# imagen antigua solo empaquetaba artefactos ya construidos en el host.
+dist
+generated
