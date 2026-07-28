@@ -60,23 +60,22 @@ services:
       - "traefik.http.routers.connecticat.rule=Host(`connecticat.javistudio.dev`)"
       - "traefik.http.routers.connecticat.entrypoints=websecure"
       - "traefik.http.routers.connecticat.tls.certresolver=le"
-      - "traefik.http.routers.connecticat.middlewares=connecticat-compress"
+      # compress/security-headers van globales en Traefik (entrypoint websecure)
       - "traefik.http.routers.connecticat.service=connecticat"
       # Hashed JS/CSS — immutable year cache
       - "traefik.http.routers.connecticat-astro.rule=Host(`connecticat.javistudio.dev`) && PathPrefix(`/_astro`)"
       - "traefik.http.routers.connecticat-astro.entrypoints=websecure"
       - "traefik.http.routers.connecticat-astro.tls.certresolver=le"
       - "traefik.http.routers.connecticat-astro.priority=100"
-      - "traefik.http.routers.connecticat-astro.middlewares=connecticat-compress,connecticat-astro-cache"
+      - "traefik.http.routers.connecticat-astro.middlewares=connecticat-astro-cache"
       - "traefik.http.routers.connecticat-astro.service=connecticat"
       # Images / uploads — day cache
       - "traefik.http.routers.connecticat-media.rule=Host(`connecticat.javistudio.dev`) && (PathPrefix(`/images`) || PathPrefix(`/uploads`))"
       - "traefik.http.routers.connecticat-media.entrypoints=websecure"
       - "traefik.http.routers.connecticat-media.tls.certresolver=le"
       - "traefik.http.routers.connecticat-media.priority=90"
-      - "traefik.http.routers.connecticat-media.middlewares=connecticat-compress,connecticat-media-cache"
+      - "traefik.http.routers.connecticat-media.middlewares=connecticat-media-cache"
       - "traefik.http.routers.connecticat-media.service=connecticat"
-      - "traefik.http.middlewares.connecticat-compress.compress=true"
       - "traefik.http.middlewares.connecticat-astro-cache.headers.customresponseheaders.Cache-Control=public, max-age=31536000, immutable"
       - "traefik.http.middlewares.connecticat-media-cache.headers.customresponseheaders.Cache-Control=public, max-age=86400"
     networks:
