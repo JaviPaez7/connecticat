@@ -32,7 +32,9 @@ services:
       - internal
 
   app:
-    build: .
+    # La imagen se construye en GitHub Actions y se publica en GHCR.
+    # IMAGE_TAG lo fija deploy-app.sh (sha corto) y lo persiste en .env.
+    image: ghcr.io/javipaez7/connecticat:${IMAGE_TAG:-latest}
     container_name: connecticat-app
     restart: unless-stopped
     mem_limit: 512m
