@@ -1,0 +1,233 @@
+---
+const features = [
+  {
+    id: 'catstagram',
+    eyebrow: 'Red social',
+    title: 'Catstagram',
+    description:
+      'El muro felino: publica fotos, da Meow y comenta. Cada gato tiene su propia galería y personalidad.',
+    href: '/feed',
+    cta: 'Abrir el feed',
+    accent: 'text-coral-500',
+    glow: 'from-coral-400/30 via-apricot-300/20 to-transparent',
+    image: '/images/section-catstagram.webp',
+    imageAlt: 'Gato mirando a cámara, estilo feed social',
+    icon: 'cat',
+    highlights: ['Meows al instante', 'Comentarios', 'Galería por perfil'],
+    reverse: false,
+  },
+  {
+    id: 'gatinder',
+    eyebrow: 'Matchmaking',
+    title: 'Gatinder',
+    description:
+      'Desliza, maúlla y encuentra química. Si hay match mutuo, lo celebramos con una animación que se siente de verdad.',
+    href: '/gatinder',
+    cta: 'Empezar a maullar',
+    accent: 'text-mint-600',
+    glow: 'from-mint-400/30 via-sky-300/15 to-transparent',
+    image: '/images/section-gatinder.webp',
+    imageAlt: 'Retrato felino listo para un swipe',
+    icon: 'heart',
+    highlights: ['Swipe fluido', 'Match mutuo', 'Perfiles aleatorios'],
+    reverse: true,
+  },
+  {
+    id: 'curiosidades',
+    eyebrow: 'Zona educativa',
+    title: 'Curiosidades',
+    description:
+      'Lecturas rápidas sobre alimentación, comportamiento, salud y rarezas absurdas. Optimizadas para descubrir y compartir.',
+    href: '/curiosidades',
+    cta: 'Explorar tips',
+    accent: 'text-apricot-500',
+    glow: 'from-apricot-400/30 via-coral-300/15 to-transparent',
+    image: '/images/section-curiosidades.webp',
+    imageAlt: 'Gato curioso junto a una ventana',
+    icon: 'book',
+    highlights: ['4 categorías', 'Lectura rápida', 'SEO nativo'],
+    reverse: false,
+  },
+  {
+    id: 'foro',
+    eyebrow: 'Comunidad',
+    title: 'Purr-Foro',
+    description:
+      'Dudas de salud, anécdotas y recomendaciones. Abre hilos, responde y vota las aportaciones más útiles.',
+    href: '/foro',
+    cta: 'Entrar al foro',
+    accent: 'text-sky-500',
+    glow: 'from-sky-400/25 via-mint-300/15 to-transparent',
+    image: '/images/section-foro.webp',
+    imageAlt: 'Gatos juntos en ambiente de comunidad',
+    icon: 'messages',
+    highlights: ['Categorías claras', 'Respuestas', 'Votos ↑↓'],
+    reverse: true,
+  },
+] as const;
+---
+
+<div class="relative bg-gradient-to-b from-ink-900 from-0% via-coral-50 via-[12%] to-mint-50">
+  <div class="mx-auto max-w-6xl px-4 pb-4 pt-20 text-center sm:px-6" data-reveal>
+    <p class="text-xs font-bold uppercase tracking-[0.3em] text-coral-500">El universo</p>
+    <h2 class="font-display mt-3 text-3xl font-bold text-ink-900 sm:text-4xl">
+      Cuatro formas de conectar
+    </h2>
+    <p class="mx-auto mt-3 max-w-xl font-semibold text-ink-500">
+      Cada sección tiene su ritmo. Baja y déjalas aparecer.
+    </p>
+  </div>
+
+  {
+    features.map((feature, index) => (
+      <section
+        id={feature.id}
+        class="relative overflow-hidden py-20 sm:py-28"
+        aria-labelledby={`${feature.id}-title`}
+      >
+        <div
+          aria-hidden="true"
+          class={`pointer-events-none absolute inset-0 bg-gradient-to-br ${feature.glow}`}
+        />
+
+        <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+          <div
+            class:list={[feature.reverse && 'lg:order-2']}
+            data-reveal
+            data-reveal-x={feature.reverse ? '64' : '-64'}
+          >
+            <div class="relative">
+              <div class="overflow-hidden rounded-[2rem] shadow-xl shadow-ink-900/10">
+                <picture>
+                  <source srcset={feature.image} type="image/webp" />
+                  <img
+                    src={feature.image.replace('.webp', '.jpg')}
+                    alt={feature.imageAlt}
+                    width="1200"
+                    height="900"
+                    class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div
+                class:list={[
+                  'absolute -bottom-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-lg',
+                  feature.reverse ? '-left-4' : '-right-4',
+                  feature.accent,
+                ]}
+              >
+                {feature.icon === 'cat' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+                )}
+                {feature.icon === 'heart' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+                )}
+                {feature.icon === 'book' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                )}
+                {feature.icon === 'messages' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div class:list={[feature.reverse && 'lg:order-1']}>
+            <p class={`text-xs font-bold uppercase tracking-[0.28em] ${feature.accent}`} data-reveal data-reveal-delay="80">
+              {String(index + 1).padStart(2, '0')} · {feature.eyebrow}
+            </p>
+            <h2
+              id={`${feature.id}-title`}
+              class="font-display mt-3 text-4xl font-bold tracking-tight text-ink-900 sm:text-5xl"
+              data-reveal
+              data-reveal-delay="140"
+            >
+              {feature.title}
+            </h2>
+            <p
+              class="mt-4 max-w-md text-lg font-semibold leading-relaxed text-ink-600"
+              data-reveal
+              data-reveal-delay="200"
+            >
+              {feature.description}
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2" data-reveal data-reveal-delay="260">
+              {feature.highlights.map((h) => (
+                <li class="rounded-full border border-ink-200/80 bg-white/70 px-3 py-1.5 text-xs font-bold text-ink-700 backdrop-blur">
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={feature.href}
+              class="group mt-8 inline-flex items-center gap-2 rounded-2xl bg-ink-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-coral-600"
+              data-reveal
+              data-reveal-delay="320"
+            >
+              {feature.cta}
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  [data-reveal].reveal-pending {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0), 40px, 0);
+    transition:
+      opacity 0.85s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 0.85s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal].reveal-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal].reveal-pending,
+    [data-reveal].reveal-in {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach((el) => el.classList.add('reveal-in'));
+  } else {
+    nodes.forEach((el) => {
+      const x = el.dataset.revealX;
+      const delay = el.dataset.revealDelay;
+      if (x) el.style.setProperty('--reveal-x', `${x}px`);
+      if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`);
+      el.classList.add('reveal-pending');
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('reveal-in');
+          io.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
+    );
+
+    nodes.forEach((el) => io.observe(el));
+  }
+</script>

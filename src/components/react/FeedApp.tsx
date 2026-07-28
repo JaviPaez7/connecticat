@@ -140,13 +140,19 @@ export default function FeedApp({
           className="overflow-hidden rounded-3xl border border-white/70 bg-white/75 shadow-sm backdrop-blur"
         >
           <header className="flex items-center gap-3 px-4 py-3">
-            <img
-              src={post.cat.avatarUrl}
-              alt=""
-              className="h-10 w-10 rounded-full object-cover ring-2 ring-coral-200"
-            />
+            <a href={`/gato/${post.cat.id}`} className="shrink-0">
+              <img
+                src={post.cat.avatarUrl}
+                alt=""
+                className="h-10 w-10 rounded-full object-cover ring-2 ring-coral-200 transition hover:ring-coral-400"
+              />
+            </a>
             <div>
-              <p className="font-bold text-ink-900">{post.cat.name}</p>
+              <p className="font-bold text-ink-900">
+                <a href={`/gato/${post.cat.id}`} className="hover:text-coral-600 hover:underline">
+                  {post.cat.name}
+                </a>
+              </p>
               <p className="text-xs font-semibold text-ink-500">{post.cat.breed}</p>
             </div>
           </header>
@@ -176,13 +182,22 @@ export default function FeedApp({
             </div>
             {post.caption && (
               <p className="text-sm font-semibold text-ink-800">
-                <span className="font-bold">{post.cat.name}</span> {post.caption}
+                <a href={`/gato/${post.cat.id}`} className="font-bold hover:text-coral-600 hover:underline">
+                  {post.cat.name}
+                </a>{' '}
+                {post.caption}
               </p>
             )}
             <ul className="space-y-2">
               {post.comments.map((c) => (
                 <li key={c.id} className="text-sm font-semibold text-ink-700">
-                  <span className="font-bold text-ink-900">{c.cat.name}</span> {c.content}
+                  <a
+                    href={`/gato/${c.cat.id}`}
+                    className="font-bold text-ink-900 hover:text-coral-600 hover:underline"
+                  >
+                    {c.cat.name}
+                  </a>{' '}
+                  {c.content}
                 </li>
               ))}
             </ul>

@@ -73,23 +73,32 @@ const matches = session.activeCat
             <div class="flex gap-4">
               <img src={cat.avatarUrl} alt="" class="h-20 w-20 rounded-2xl object-cover" />
               <div class="min-w-0 flex-1">
-                <h2 class="font-display text-xl font-bold">{cat.name}</h2>
+                <h2 class="font-display text-xl font-bold">
+                  <a href={`/gato/${cat.id}`} class="hover:text-coral-600 hover:underline">
+                    {cat.name}
+                  </a>
+                </h2>
                 <p class="text-sm font-bold text-mint-600">
                   {cat.breed} · {cat.age} años
                 </p>
                 <p class="mt-1 line-clamp-2 text-sm font-semibold text-ink-600">{cat.bio}</p>
-                {session.activeCat?.id !== cat.id && (
-                  <button
-                    type="button"
-                    class="activate-cat mt-3 text-sm font-bold text-coral-600 hover:underline"
-                    data-cat-id={cat.id}
-                  >
-                    Usar este perfil
-                  </button>
-                )}
-                {session.activeCat?.id === cat.id && (
-                  <p class="mt-3 text-xs font-bold uppercase tracking-wide text-coral-500">Activo</p>
-                )}
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                  <a href={`/gato/${cat.id}`} class="text-sm font-bold text-ink-600 hover:text-coral-600 hover:underline">
+                    Ver público →
+                  </a>
+                  {session.activeCat?.id !== cat.id && (
+                    <button
+                      type="button"
+                      class="activate-cat text-sm font-bold text-coral-600 hover:underline"
+                      data-cat-id={cat.id}
+                    >
+                      Usar este perfil
+                    </button>
+                  )}
+                  {session.activeCat?.id === cat.id && (
+                    <span class="text-xs font-bold uppercase tracking-wide text-coral-500">Activo</span>
+                  )}
+                </div>
               </div>
             </div>
             <div class="mt-3 flex flex-wrap gap-2">
@@ -131,9 +140,18 @@ const matches = session.activeCat
             {matches.map((m) => {
               const other = m.catOneId === session.activeCat!.id ? m.catTwo : m.catOne;
               return (
-                <li class="flex items-center gap-2 rounded-2xl bg-white/70 px-3 py-2">
-                  <img src={other.avatarUrl} alt="" class="h-10 w-10 rounded-full object-cover" />
-                  <span class="font-bold">{other.name}</span>
+                <li>
+                  <a
+                    href={`/gato/${other.id}`}
+                    class="flex items-center gap-2 rounded-2xl bg-white/70 px-3 py-2 transition hover:bg-coral-50 hover:ring-2 hover:ring-coral-200"
+                  >
+                    <img
+                      src={other.avatarUrl}
+                      alt=""
+                      class="h-10 w-10 rounded-full object-cover"
+                    />
+                    <span class="font-bold text-ink-900">{other.name}</span>
+                  </a>
                 </li>
               );
             })}
