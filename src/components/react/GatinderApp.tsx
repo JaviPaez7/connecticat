@@ -170,18 +170,35 @@ export default function GatinderApp({ canPlay }: { canPlay: boolean }) {
             >
               <p className="font-display text-3xl font-bold text-coral-500">¡Hay Match!</p>
               <div className="mt-6 flex items-center justify-center gap-4">
-                <img
-                  src={match.other.avatarUrl}
-                  alt=""
-                  className="h-20 w-20 rounded-full object-cover ring-4 ring-mint-200"
-                />
+                <a href={`/gato/${match.other.id}`} className="block">
+                  <img
+                    src={match.other.avatarUrl}
+                    alt={match.other.name}
+                    className="h-20 w-20 rounded-full object-cover ring-4 ring-mint-200 transition hover:ring-coral-300"
+                  />
+                </a>
               </div>
               <p className="mt-4 font-semibold text-ink-700">
-                Tú y <span className="font-bold text-ink-900">{match.other.name}</span> se han maullado
+                Tú y{' '}
+                <a
+                  href={`/gato/${match.other.id}`}
+                  className="font-bold text-ink-900 underline decoration-coral-300 underline-offset-2 hover:text-coral-600"
+                >
+                  {match.other.name}
+                </a>{' '}
+                se han maullado
               </p>
-              <Button className="mt-6 w-full" onClick={() => setMatch(null)}>
-                Seguir explorando
-              </Button>
+              <div className="mt-6 flex flex-col gap-2">
+                <a
+                  href={`/gato/${match.other.id}`}
+                  className="inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-coral-500 to-apricot-400 px-4 py-3 text-sm font-bold text-white shadow-md shadow-coral-500/30 transition hover:scale-[1.02]"
+                >
+                  Ver perfil de {match.other.name}
+                </a>
+                <Button variant="ghost" className="w-full" onClick={() => setMatch(null)}>
+                  Seguir explorando
+                </Button>
+              </div>
             </motion.div>
           </motion.div>
         )}

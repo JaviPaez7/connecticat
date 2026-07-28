@@ -3,6 +3,20 @@ services:
     image: postgres:16-alpine
     container_name: connecticat-db
     restart: unless-stopped
+    mem_limit: 256m
+    # Tuning para VPS 4GB con varias DBs (mem_limit 256m).
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - effective_cache_size=128MB
+      - -c
+      - work_mem=2MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - max_connections=40
     environment:
       POSTGRES_USER: connecticat
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-connecticat}
@@ -21,6 +35,7 @@ services:
     build: .
     container_name: connecticat-app
     restart: unless-stopped
+    mem_limit: 512m
     depends_on:
       db:
         condition: service_healthy
@@ -38,10 +53,30 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=public-edge"
+      - "traefik.http.services.connecticat.loadbalancer.server.port=4321"
+      # HTML/API — compress only (no HTML caching)
       - "traefik.http.routers.connecticat.rule=Host(`connecticat.javistudio.dev`)"
       - "traefik.http.routers.connecticat.entrypoints=websecure"
       - "traefik.http.routers.connecticat.tls.certresolver=le"
-      - "traefik.http.services.connecticat.loadbalancer.server.port=4321"
+      - "traefik.http.routers.connecticat.middlewares=connecticat-compress"
+      - "traefik.http.routers.connecticat.service=connecticat"
+      # Hashed JS/CSS — immutable year cache
+      - "traefik.http.routers.connecticat-astro.rule=Host(`connecticat.javistudio.dev`) && PathPrefix(`/_astro`)"
+      - "traefik.http.routers.connecticat-astro.entrypoints=websecure"
+      - "traefik.http.routers.connecticat-astro.tls.certresolver=le"
+      - "traefik.http.routers.connecticat-astro.priority=100"
+      - "traefik.http.routers.connecticat-astro.middlewares=connecticat-compress,connecticat-astro-cache"
+      - "traefik.http.routers.connecticat-astro.service=connecticat"
+      # Images / uploads — day cache
+      - "traefik.http.routers.connecticat-media.rule=Host(`connecticat.javistudio.dev`) && (PathPrefix(`/images`) || PathPrefix(`/uploads`))"
+      - "traefik.http.routers.connecticat-media.entrypoints=websecure"
+      - "traefik.http.routers.connecticat-media.tls.certresolver=le"
+      - "traefik.http.routers.connecticat-media.priority=90"
+      - "traefik.http.routers.connecticat-media.middlewares=connecticat-compress,connecticat-media-cache"
+      - "traefik.http.routers.connecticat-media.service=connecticat"
+      - "traefik.http.middlewares.connecticat-compress.compress=true"
+      - "traefik.http.middlewares.connecticat-astro-cache.headers.customresponseheaders.Cache-Control=public, max-age=31536000, immutable"
+      - "traefik.http.middlewares.connecticat-media-cache.headers.customresponseheaders.Cache-Control=public, max-age=86400"
     networks:
       - internal
       - public-edge
