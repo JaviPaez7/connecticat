@@ -14,7 +14,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 # cliente exige que la variable exista. En ejecucion la sobreescribe el compose.
 ENV DATABASE_URL="postgresql://connecticat:connecticat@db:5432/connecticat?schema=public"
 
+# El postinstall de este paquete ejecuta `prisma generate`, asi que el esquema
+# tiene que estar presente ANTES del npm ci (si no: "Could not find schema").
 COPY package.json package-lock.json ./
+COPY prisma ./prisma
+COPY prisma.config.ts ./
 RUN npm ci
 
 COPY . .
