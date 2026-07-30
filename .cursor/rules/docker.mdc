@@ -1,0 +1,15 @@
+---
+description: Docker Compose y deploy de Connecticat
+globs: Dockerfile*,docker-compose*,docker-entrypoint.sh,.github/workflows/**/*
+alwaysApply: false
+---
+
+# Docker y deploy
+
+- Compose: `db` (Postgres 16, sin publish de puertos) + `app` en `:4321`, redes `internal` + `public-edge` (Traefik).
+- `AUTH_SECRET` es obligatorio en prod (`${AUTH_SECRET:?…}`).
+- Entrypoint: crea uploads → `prisma migrate deploy` → seed opcional si `RUN_SEED=true` → `node ./dist/server/entry.mjs`.
+- Build: `prisma/` y `prisma.config.ts` deben existir antes de `npm ci` (postinstall generate). No excluir `src/` del contexto.
+- Imagen: `ghcr.io/javipaez7/connecticat:${IMAGE_TAG:-latest}`. CI en push a `main`.
+- `PUBLIC_SITE_URL=https://connecticat.javistudio.dev`. `security.checkOrigin: false` es intencional (Traefik HTTPS → HTTP interno).
+- Nunca committear `.env` de producción.

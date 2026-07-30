@@ -1,0 +1,15 @@
+---
+description: Prisma, auth y APIs de Connecticat
+globs: prisma/**/*,src/lib/**/*,src/pages/api/**/*,src/content/**/*,src/content.config.ts
+alwaysApply: false
+---
+
+# DB, auth y API
+
+- Prisma 7: schema/migraciones en `prisma/`. Client generado en `generated/prisma` (gitignored).
+- Singleton: `src/lib/db.ts`. No crear nuevos `PrismaClient` sueltos.
+- Local: `npm run db:migrate` (`migrate dev`). Prod/entrypoint: `prisma migrate deploy`.
+- Auth: cookies `connecticat_session` / `connecticat_active_cat`; helpers `getSession`, `requireUser`, `requireActiveCat`.
+- APIs: `APIRoute` en `src/pages/api/**` + Zod `schema.parse` + JSON de error claro.
+- Content `curiosidades`: Zod categories `alimentacion | comportamiento | salud | absurdas`.
+- Uploads: validar tipo/tamaño (6MB). Respetar `UPLOADS_DIR` en prod.

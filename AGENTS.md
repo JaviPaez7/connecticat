@@ -1,22 +1,60 @@
-## Development
+# Connecticat
 
-When starting the dev server, use background mode:
+Red social de gatos: feed, Gatinder, foro y curiosidades. Prod: [connecticat.javistudio.dev](https://connecticat.javistudio.dev). Arquitectura y diseño: `docs/PLAN.md`.
 
+## Stack
+
+- Astro **7** SSR (`output: 'server'`, `@astrojs/node` standalone) + React 19 islands
+- Tailwind CSS **v4** (`@tailwindcss/vite`) + Framer Motion + Lucide
+- PostgreSQL + Prisma **7** (client en `generated/prisma`, no en `node_modules`)
+- Auth: cookies HTTP-only (`connecticat_session`) + bcrypt — **no** JWT en `localStorage`
+- Validación: Zod · util `cn()` en `@/lib/utils`
+- Node `>=22.12.0` · alias `@/*` → `src/*`
+- Sin test runner en el repo
+
+## Comandos
+
+```bash
+docker compose up -d          # Postgres (sin puerto host en compose)
+cp .env.example .env          # DATABASE_URL local: suele ser :5433 — ajusta si publicas el puerto
+npm install                   # postinstall → prisma generate
+npm run db:migrate            # prisma migrate dev (solo local)
+npm run db:seed
+npm run dev                   # Astro :4321
+npm run build                 # prisma generate && astro build
+npm run db:studio
 ```
-astro dev --background
-```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+En contenedor/prod el entrypoint usa `prisma migrate deploy` (no `migrate dev`).
 
-## Documentation
+## Mapa rápido
 
-Full documentation: https://docs.astro.build
+| Área | Dónde |
+|------|--------|
+| Rutas | `src/pages/` (+ `api/`, `uploads/`) |
+| Astro UI | `src/components/astro/` |
+| Islands React | `src/components/react/` + `ui/` |
+| Layouts | `src/layouts/` (BaseLayout → MainLayout) |
+| Auth/DB | `src/lib/auth.ts`, `src/lib/db.ts` |
+| Prisma | `prisma/` · seed `prisma/seed.ts` |
+| Curiosidades (MD) | `src/content/curiosidades/` · `content.config.ts` |
+| Design tokens | `src/styles/global.css` (“Sunrise Whiskers”) |
 
-Consult these guides before working on related tasks:
+Rutas clave: `/` · `/feed` · `/gatinder` · `/curiosidades` · `/foro` · `/auth/*` · `/perfil` · `/gato/[id]`
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## No negociables
+
+1. Sesiones HTTP-only en BD (`getSession` / `requireUser` / `requireActiveCat`). Nunca JWT en `localStorage`.
+2. Un solo Prisma client: `src/lib/db.ts`. Import desde `generated/prisma/client`.
+3. Zod en APIs, formularios y content collections.
+4. Islands: `client:load` solo en UI crítica; preferir `client:visible` / `client:idle`.
+5. UI en español (`lang="es"`, `locale: 'es-ES'`).
+6. Curiosidades: categorías `alimentacion | comportamiento | salud | absurdas`. Página `[...slug]` es SSG (`prerender = true`) — sin cookies de sesión ahí.
+7. Uploads: máx 6MB; jpeg/png/webp/gif. Dev → `public/uploads`; prod → `UPLOADS_DIR` + ruta `/uploads/[...path]`.
+8. Prod: `AUTH_SECRET` obligatorio en compose. Deploy: GHCR + Traefik (`public-edge`). No excluir `src/` del build Docker.
+9. Diseño: Fredoka + Nunito, tokens coral/mint/apricot. Evitar clichés purple-gradient / cream+terracotta / broadsheet.
+10. No commits/push sin confirmación explícita del usuario.
+
+## Demo seed
+
+Usuarios `luna@` / `michi@` / `nala@` / `olive@` + `@connecticat.dev` · password `miau1234`.
