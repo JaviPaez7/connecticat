@@ -1,0 +1,15 @@
+---
+description: Estándares core de Connecticat (Astro 7, React islands, UX)
+alwaysApply: true
+---
+
+# Core
+
+- Astro 7 SSR + React 19 islands. Alias `@/*` → `src/*`. Node ≥ 22.12.
+- UI y copy en **español**.
+- Chrome/SEO en Astro; interactividad en `src/components/react/` con `client:*`.
+- Preferir `client:visible` / `client:idle`; `client:load` solo si es crítico (auth, feed principal, etc.).
+- Estilos: Tailwind v4 + tokens en `src/styles/global.css`. Usar `cn()` de `@/lib/utils`.
+- No introducir JWT en cliente ni auth alternativa sin pedirlo.
+- Seguir dirección visual de `docs/PLAN.md` (Sunrise Whiskers). Evitar purple-on-white, cream+terracotta y layouts tipo broadsheet.
+- No hagas commit/push sin que el usuario lo pida.

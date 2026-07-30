@@ -1,37 +1,41 @@
 # Connecticat
 
-Plataforma web integral para amantes de los gatos: **Catstagram**, **Gatinder**, **Curiosidades** y **Purr-Foro**.
+Red social para amantes de los gatos: feed tipo Catstagram, Gatinder, curiosidades y foro.
 
-**Producción:** [connecticat.javistudio.dev](https://connecticat.javistudio.dev)  
-**Repo:** [github.com/JaviPaez7/connecticat](https://github.com/JaviPaez7/connecticat)
+**Producción:** [connecticat.javistudio.dev](https://connecticat.javistudio.dev)
+
+## Módulos
+
+1. **Auth y perfiles** — registro/login, varios gatos por usuario  
+2. **Catstagram** — feed, Meows (likes), comentarios, publicación  
+3. **Gatinder** — swipe, match mutuo, modal animado  
+4. **Curiosidades** — artículos MD (SSG) por categoría  
+5. **Purr-Foro** — hilos, respuestas y votos  
+
+Diseño y arquitectura: [`docs/PLAN.md`](./docs/PLAN.md)
 
 ## Stack
 
-- Astro 7 (SSR + islas React + SSG en Curiosidades)
-- React 19 + TypeScript
-- Tailwind CSS v4 · Framer Motion · Lucide
-- PostgreSQL + Prisma 7 (`@prisma/adapter-pg`)
-- Auth por sesiones HTTP-only
+| Capa | Tecnología |
+|------|------------|
+| App | Astro 7 (SSR) · React 19 islands · TypeScript |
+| UI | Tailwind CSS v4 · Framer Motion · Lucide |
+| BD | PostgreSQL · Prisma 7 |
+| Auth | Sesiones HTTP-only (cookies) |
+| Infra | Docker · Traefik · GHCR |
 
 ## Arranque local
 
 ```bash
-# 1) Base de datos
 docker compose up -d
-
-# 2) Entorno
 cp .env.example .env
-
-# 3) Dependencias + migrate + seed
 npm install
 npm run db:migrate
 npm run db:seed
-
-# 4) Dev
-npm run dev
+npm run dev                   # http://localhost:4321
 ```
 
-Demo: `luna@connecticat.dev` / `miau1234`  
+**Demo:** `luna@connecticat.dev` / `miau1234`  
 (también `michi@`, `nala@`, `olive@` con la misma contraseña)
 
 ## Scripts
@@ -39,18 +43,14 @@ Demo: `luna@connecticat.dev` / `miau1234`
 | Script | Descripción |
 |--------|-------------|
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Build producción (Node adapter) |
+| `npm run build` | `prisma generate` + build Astro |
 | `npm run preview` | Preview del build |
-| `npm run db:migrate` | Migraciones Prisma |
+| `npm run db:migrate` | Migraciones Prisma (local) |
 | `npm run db:seed` | Datos demo |
 | `npm run db:studio` | Prisma Studio |
 
-## Módulos
+## Despliegue
 
-1. **Auth & perfiles** — registro/login, varios gatos por usuario  
-2. **Catstagram** — feed, Meows (likes), comentarios, publicación por URL  
-3. **Gatinder** — swipe, match mutuo, modal animado  
-4. **Curiosidades** — Content Collections (MD) SSG  
-5. **Purr-Foro** — hilos por categoría, respuestas, votos ↑↓  
+Imagen GHCR + Compose (Postgres + app en `:4321`) con Traefik en `connecticat.javistudio.dev`. El entrypoint ejecuta `prisma migrate deploy` al arrancar.
 
-Diseño y arquitectura: [`docs/PLAN.md`](./docs/PLAN.md)
+Contexto para agentes: [`AGENTS.md`](./AGENTS.md).
