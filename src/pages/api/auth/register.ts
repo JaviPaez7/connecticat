@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { createSession, hashPassword } from '../../../lib/auth';
 import { prisma } from '../../../lib/db';
+import { allowRequest, clientIp, tooManyRequests } from '../../../lib/rate-limit';
 
 const schema = z.object({
   email: z.string().email(),
@@ -11,6 +12,9 @@ const schema = z.object({
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   try {
+    if (!allowRequest(`register-ip:${clientIp(request)}`, 10, 60 * 60_000)) {
+      return tooManyRequests();
+    }
     const body = await request.json();
     const data = schema.parse(body);
 

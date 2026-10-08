@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
-import { createSession, verifyPassword } from '../../../lib/auth';
+import { createSession, decoyHash, verifyPassword } from '../../../lib/auth';
 import { prisma } from '../../../lib/db';
+import { allowRequest, clientIp, tooManyRequests } from '../../../lib/rate-limit';
 
 const schema = z.object({
   email: z.string().email(),
@@ -11,12 +12,21 @@ const schema = z.object({
 export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     const data = schema.parse(await request.json());
+    const email = data.email.toLowerCase();
+    const ip = clientIp(request);
+    // Por IP (muchas cuentas desde un sitio) y por email (muchos sitios contra una cuenta).
+    if (!allowRequest(`login-ip:${ip}`, 20, 15 * 60_000) || !allowRequest(`login:${email}`, 10, 15 * 60_000)) {
+      return tooManyRequests();
+    }
     const user = await prisma.user.findUnique({
-      where: { email: data.email.toLowerCase() },
+      where: { email },
       include: { catProfiles: { orderBy: { createdAt: 'asc' }, take: 1 } },
     });
 
-    if (!user || !(await verifyPassword(data.password, user.passwordHash))) {
+    // Sin usuario se compara igualmente contra un hash señuelo: así el tiempo de
+    // respuesta no delata qué emails están registrados.
+    const ok = await verifyPassword(data.password, user?.passwordHash ?? (await decoyHash()));
+    if (!user || !ok) {
       return Response.json({ error: 'Email o contraseña incorrectos' }, { status: 401 });
     }
 
