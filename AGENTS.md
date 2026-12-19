@@ -1,6 +1,6 @@
 # Connecticat
 
-Red social de gatos: feed, Gatinder, foro y curiosidades. Prod: [connecticat.javistudio.dev](https://connecticat.javistudio.dev). Arquitectura y diseño: `docs/PLAN.md`.
+Red social de gatos: feed, Gatinder, foro y curiosidades. Arquitectura y diseño: `docs/PLAN.md`. Apartada de producción (comprobado el 2026-12-19): sin contenedor en la VPS, fuera de la lista de `deploy-app.sh`, y Traefik redirige `connecticat.javistudio.dev` a javistudio.dev. Los volúmenes de base de datos y uploads se conservan.
 
 ## Stack
 
@@ -53,7 +53,7 @@ Rutas clave: `/` · `/feed` · `/gatinder` · `/curiosidades` · `/foro` · `/au
 7. Uploads: máx 6MB; jpeg/png/webp/gif. Dev → `public/uploads`; prod → `UPLOADS_DIR` + ruta `/uploads/[...path]`.
 8. Prod: `AUTH_SECRET` obligatorio en compose. Deploy: GHCR + Traefik (`public-edge`). No excluir `src/` del build Docker.
 9. Diseño: Fredoka + Nunito, tokens coral/mint/apricot. Evitar clichés purple-gradient / cream+terracotta / broadsheet.
-10. No commits/push sin confirmación explícita del usuario.
+10. Commits y push a `main` sin pedir confirmación (decisión de Javi, octubre de 2026). Pregunta antes de lo destructivo o irreversible: borrar datos, tocar volúmenes o DNS, reescribir historial.
 
 ## Demo seed
 
