@@ -2,7 +2,7 @@
 
 Red social para amantes de los gatos: feed tipo Catstagram, Gatinder, curiosidades y foro.
 
-**Producción:** [connecticat.javistudio.dev](https://connecticat.javistudio.dev)
+**Estado:** proyecto en pausa desde diciembre de 2026, sin demo en línea. Se puede levantar en local con los pasos de abajo.
 
 ## Módulos
 
@@ -51,6 +51,6 @@ npm run dev                   # http://localhost:4321
 
 ## Despliegue
 
-Imagen GHCR + Compose (Postgres + app en `:4321`) con Traefik en `connecticat.javistudio.dev`. El entrypoint ejecuta `prisma migrate deploy` al arrancar.
+Imagen GHCR + Compose (Postgres + app en `:4321`) con Traefik. Ahora mismo no está desplegado. El entrypoint ejecuta `prisma migrate deploy` al arrancar.
 
 Contexto para agentes: [`AGENTS.md`](./AGENTS.md).
